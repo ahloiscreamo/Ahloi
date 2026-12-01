@@ -900,6 +900,7 @@ bindsym $mod+m mode "NativeMouse"
 
     # Special key to take a screenshot with grim
     bindsym Print exec grim
+    bindsym Shift+Print exec /home/ahloi/.local/bin/screenshot-window
 
 focus_wrapping no
 
