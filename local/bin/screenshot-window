@@ -4,4 +4,7 @@ sleep 3
 region=$(scrollmsg -t get_tree | jq -er '
   .. | objects | select(.focused == true and .pid != null)
   | .rect | "\(.x),\(.y) \(.width)x\(.height)"
-') && grim -g "$region" "$HOME/window.png"
+') || exit 1
+
+timestamp=$(date +%Y-%m-%d_%H-%M-%S) || exit 1
+grim -g "$region" "$HOME/window-$timestamp.png"
