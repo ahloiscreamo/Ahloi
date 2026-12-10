@@ -57,6 +57,8 @@
     [class*="anthropic"],
     [class*="symbol"],
     [class*="material"],
+    /* Gemini's Luminous Symbols spans use the ROND axis and generated classes. */
+    span[aria-hidden="true"][style*="font-variation-settings:"][style*='"ROND"'],
     [class*="glyph"],
     .fa, .fas, .far, .fal, .fat, .fad, .fab,
     [class^="fa-"], [class*=" fa-"],
