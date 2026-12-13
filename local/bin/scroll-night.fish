@@ -21,6 +21,12 @@ function apply_chawan_theme --argument-names theme
     ln -sfnT "config-$theme.toml" "$CHAWAN_DIR/config.toml"
 end
 
+function apply_chibi_theme --argument-names theme
+    set -l dir $HOME/.config/chibi
+    test -f "$dir/rose-pine-$theme.toml"; or return
+    ln -sfnT "rose-pine-$theme.toml" "$dir/config.toml"
+end
+
 function apply_ytm_theme
     set mode $argv[1]
     set ytm_theme_name playback_bar_bg selected_item progress_filled progress_empty \
@@ -99,6 +105,7 @@ function apply_night
     sed -i '/^\[urgency_critical\]/,/^\[/ s/foreground = "#.*"/foreground = "#c8c8e5"/' $DUNSTRC
     sed -i '/^\[urgency_critical\]/,/^\[/ s/frame_color = "#.*"/frame_color = "#232136"/' $DUNSTRC
     apply_chawan_theme moon
+    apply_chibi_theme moon
     apply_ytm_theme moon
     pkill -9 -x dunst; sleep 0.3; dunst &disown
     scrollmsg reload
@@ -149,6 +156,7 @@ function apply_dawn
     sed -i '/^\[urgency_critical\]/,/^\[/ s/foreground = "#.*"/foreground = "#faf4ed"/' $DUNSTRC
     sed -i '/^\[urgency_critical\]/,/^\[/ s/frame_color = "#.*"/frame_color = "#faf4ed"/' $DUNSTRC
     apply_chawan_theme dawn
+    apply_chibi_theme dawn
     apply_ytm_theme dawn
     pkill -9 -x dunst; sleep 0.3; dunst &disown
     scrollmsg reload
@@ -199,6 +207,7 @@ function apply_day
     sed -i '/^\[urgency_critical\]/,/^\[/ s/foreground = "#.*"/foreground = "#c8c8e5"/' $DUNSTRC
     sed -i '/^\[urgency_critical\]/,/^\[/ s/frame_color = "#.*"/frame_color = "#232136"/' $DUNSTRC
     apply_chawan_theme moon
+    apply_chibi_theme moon
     apply_ytm_theme moon
     pkill -9 -x dunst; sleep 0.3; dunst &disown
     scrollmsg reload

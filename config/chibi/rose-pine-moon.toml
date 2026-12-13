@@ -1,0 +1,13 @@
+[theme]
+primary = "#c4a7e7"
+success = "#3e8fb0"
+warning = "#f6c177"
+error = "#eb6f92"
+table_header = "#c4a7e7"
+table_id = "#9ccfd8"
+table_format = "#3e8fb0"
+table_metric = "#f6c177"
+table_repeating = "#ea9a97"
+key_text = "#c4a7e7"
+value_text = "#c8c8e5"
+spinner = "#9ccfd8"
