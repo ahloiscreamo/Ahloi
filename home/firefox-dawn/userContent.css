@@ -51,6 +51,8 @@
   *:not(
     [data-mat-icon-namespace],
     [data-icon],
+    /* Claude's embedded Docs and artifacts use Anthropicons for these spans. */
+    span[data-cds="Icon"],
     [role="img"],
     [class*="icon"],
     [class*="anthropic"],
