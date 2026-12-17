@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "rose-pine-moon",
+  "description": "Rosé Pine Moon",
+  "base": "goanime",
+  "variant": "dark",
+  "colors": {
+    "background": "#232136",
+    "text": "#c8c8e5",
+    "soft": "#b8b5d1",
+    "muted": "#908caa",
+    "faint": "#59546d",
+    "border": "#44415a",
+    "raised": "#2a273f",
+    "primary": "#eb6f92",
+    "accent": "#c4a7e7",
+    "on_accent": "#232136",
+    "panel": "#2a273f",
+    "panel_text": "#e0def4",
+    "panel_muted": "#b8b5d1",
+    "panel_label": "#9ccfd8",
+    "selected_muted": "#393552",
+    "selected_faint": "#59546d",
+    "panel_tone": "#908caa",
+    "panel_track": "#44415a",
+    "panel_code": "#393552",
+    "panel_code_text": "#f6c177",
+    "alert": "#eb6f92"
+  }
+}

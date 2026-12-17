@@ -27,6 +27,11 @@ function apply_chibi_theme --argument-names theme
     ln -sfnT "rose-pine-$theme.toml" "$dir/config.toml"
 end
 
+function apply_goanime_theme --argument-names theme
+    command -sq goanime; or return 0
+    command goanime --set-theme "rose-pine-$theme" >/dev/null
+end
+
 function apply_ytm_theme
     set mode $argv[1]
     set ytm_theme_name playback_bar_bg selected_item progress_filled progress_empty \
@@ -107,6 +112,7 @@ function apply_night
     apply_chawan_theme moon
     apply_chibi_theme moon
     apply_ytm_theme moon
+    apply_goanime_theme moon
     pkill -9 -x dunst; sleep 0.3; dunst &disown
     scrollmsg reload
     sleep 0.3
@@ -158,6 +164,7 @@ function apply_dawn
     apply_chawan_theme dawn
     apply_chibi_theme dawn
     apply_ytm_theme dawn
+    apply_goanime_theme dawn
     pkill -9 -x dunst; sleep 0.3; dunst &disown
     scrollmsg reload
     sleep 0.3
@@ -209,6 +216,7 @@ function apply_day
     apply_chawan_theme moon
     apply_chibi_theme moon
     apply_ytm_theme moon
+    apply_goanime_theme moon
     pkill -9 -x dunst; sleep 0.3; dunst &disown
     scrollmsg reload
     sleep 0.3

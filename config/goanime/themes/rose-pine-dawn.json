@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "rose-pine-dawn",
+  "description": "Rosé Pine Dawn",
+  "base": "goanime",
+  "variant": "light",
+  "colors": {
+    "background": "#faf4ed",
+    "text": "#575279",
+    "soft": "#655f80",
+    "muted": "#797593",
+    "faint": "#9893a5",
+    "border": "#dfdad9",
+    "raised": "#fffaf3",
+    "primary": "#b4637a",
+    "accent": "#575279",
+    "on_accent": "#fffaf3",
+    "panel": "#fffaf3",
+    "panel_text": "#575279",
+    "panel_muted": "#797593",
+    "panel_label": "#286983",
+    "selected_muted": "#f2e9e1",
+    "selected_faint": "#c8c8e5",
+    "panel_tone": "#9893a5",
+    "panel_track": "#dfdad9",
+    "panel_code": "#f2e9e1",
+    "panel_code_text": "#286983",
+    "alert": "#b4637a"
+  }
+}
