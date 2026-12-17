@@ -1,0 +1,8 @@
+visualizer = "Retro"
+hide_help_bar = false
+theme = ""
+show_metadata = true
+repeat = "All"
+
+[plugins.ytmusic]
+cookies_from = "firefox"
