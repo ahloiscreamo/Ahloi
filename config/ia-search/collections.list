@@ -1,0 +1,29 @@
+# Add the 'identifier' of each Internet Archive collection you want to see, one per line.
+# Lines starting with '#' are comments and will be ignored.
+# Empty lines will also be ignored.
+
+# Example popular collections:
+movies
+television
+audio
+software
+collection_etree
+manga_library	The Manga Library
+folksoundomy_movies_y2k	Folksoundomy: Movies after Y2k
+magazine_rack	The Magazine Rack
+manga_unsorted	Manga: Unsorted Collection
+vhsmovies	VHS Movies and TV Shows
+booksbylanguage_japanese	Japanese : Books by Language
+anime_miscellaneous	Unsorted Anime Collection
+:search:c3ViamVjdDoiODAncyBqYXBhbmVzZSBpZG9scyI=	subject:"80's japanese idols"
+:search:c3ViamVjdDoiamFwYW5lc2UgaG9ycm9yIg==	subject:"japanese horror"
+:search:c3ViamVjdDpncmF2dXJlIEFORCBtZWRpYXR5cGU6aW1hZ2U=	subject:gravure AND mediatype:image
+:search:dXBsb2FkZXI6YWhsb2lzY3JlYW1vQGdtYWlsLmNvbQ==	uploader:ahloiscreamo@gmail.com
+:search:bWVkaWF0eXBlOm1vdmllcyBBTkQgY3JlYXRvcjoiZWR3YXJkIHlhbmci	mediatype:movies AND creator:"edward yang"
+:search:bWVkaWF0eXBlOm1vdmllcyBBTkQgY3JlYXRvcjoid29uZyBrYXIgd2FpIg==	mediatype:movies AND creator:"wong kar wai"
+:search:bWVkaWF0eXBlOm1vdmllcyBBTkQgY3JlYXRvcjoieWFzdWppcm8gb3p1Ig==	mediatype:movies AND creator:"yasujiro ozu"
+opensource_movies	Community Video
+:search:c3ViamVjdDoi77yY77yQ5bm05Luj44Ki44Kk44OJ44OrIg==	subject:"８０年代アイドル"
+:search:c3ViamVjdDoiODAncyBKYXBhbmVzZSBJZG9scyI=	subject:"80's Japanese Idols"
+:search:bWVkaWF0eXBlOm1vdmllcyBBTkQgdGl0bGU6dWx0cmFtYW4=	mediatype:movies AND title:ultraman
+:search:bWVkaWF0eXBlOm1vdmllcyBBTkQgY3JlYXRvcjoieWFzdXpvIG1hc3VtdXJhIg==	mediatype:movies AND creator:"yasuzo masumura"

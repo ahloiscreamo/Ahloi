@@ -221,7 +221,7 @@ function apply_day
     scrollmsg reload
     sleep 0.3
     wallpaper $HOME/Pictures/Bicycle.jpg
-    scrollmsg "client.focused #232136 #c4a7e7 #7550a5 #f6c177 #232136"
+    scrollmsg "client.focused #232136 #c4a7e7 #7550a5 #6e6a86 #232136"
     scrollmsg "client.focused_inactive #232136 #ea9a97 #a05550 #232136 #232136"
     scrollmsg "client.unfocused #232136 #ea9a97 #a05550 #232136 #232136"
     scrollmsg "client.background #232136"

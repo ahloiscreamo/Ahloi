@@ -3,7 +3,7 @@
 
 [buffer]
 styling = true
-scripting = true
+scripting = false
 images = true
 autofocus = true
 cookie = true
@@ -73,7 +73,7 @@ set-title = true
 
 # YouTube: allow scripting
 [[siteconf]]
-host = "https://www.youtube.com/"
+host = 'www\.youtube\.com'
 scripting = true
 styling = true
 
@@ -173,12 +173,12 @@ user-style = '''
 # Uncomment if needed:
 # Reddit
 # [[siteconf]]
-# host = "https://www.reddit.com/"
+# host = 'www\.reddit\.com'
 # scripting = true
 # styling = true
 
 # Instagram
 # [[siteconf]]
-# host = "https://www.instagram.com/"
+# host = 'www\.instagram\.com'
 # scripting = true
 # styling = true

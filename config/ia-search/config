@@ -1,0 +1,47 @@
+# ia-search configuration
+
+VIDEO_PLAYER="mpv"
+AUDIO_PLAYER="mpv"
+# Leave empty to auto-detect for Wayland/X11
+IMAGE_VIEWER=""
+PDF_VIEWER="zathura"
+EPUB_VIEWER="zathura"
+CBZ_VIEWER="zathura"
+TEXT_VIEWER="vim"
+VIDEO_DOWNLOADER="yt-dlp"
+
+USE_NERD_ICONS="true"
+USE_COLORS="true"
+
+DOWNLOAD_BASE_DIR="$HOME/Downloads/ia-downloads"
+CACHE_BASE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/ia-search"
+# Expiry in seconds for top-500-collections.json only (7 days)
+CACHE_EXPIRY=$((60*60*24*7))
+
+COLLECTIONS_PAGE_SIZE=23
+SEARCH_PAGE_SIZE=28
+BROWSE_PAGE_SIZE=29
+
+SEARCH_HISTORY_LIMIT=20
+SEARCH_PREVIEW_WINDOW="right:50%"
+BROWSE_PREVIEW_WINDOW="right:50%"
+
+SEARCH_EXAMPLES=(
+    'collection:anime_miscellaneous'
+    'title:irezumi'
+    'title:"typhoon club"'
+    'subject:"japanese cinema"'
+    'mediatype:movies AND language:jpn'
+    'mediatype:movies AND language:chi'
+    'mediatype:movies AND creator:"wong kar wai"'
+    'mediatype:movies AND creator:"edward yang"'
+    'mediatype:movies AND creator:"yasujiro ozu"'
+    'mediatype:movies AND title:"blind beast"'
+    'mediatype:audio AND subject:album'
+    'mediatype:image AND subject:magazine'
+    'mediatype:texts AND subject:linux'
+    'mediatype:texts AND language:jpn AND subject:magazine'
+    'collection:magazine_rack AND language:jpn'
+    'subject:gravure AND mediatype:image'
+    'uploader:some_username'
+)

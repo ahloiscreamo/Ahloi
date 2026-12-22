@@ -52,15 +52,8 @@ set -gx VISUAL "vim"
 # Qt6ct
 set -gx QT_QPA_PLATFORMTHEME "qt6ct"
 
-# fex
-# Source .fex.fish if it's present
-[ -f ~/.fex.fish ] && source ~/.fex.fish
-
-# Bind SUPER-F to invoke fex (key binds can be custom)
-bind \super-f fex-widget
-
 # fzf
-source ~/.config/fish/themes/fzf-moon.fish
+source ~/.config/fish/themes/fzf-dawn.fish
 
 # Firefox
 set -gx MOZ_X11_EGL "1"
@@ -100,10 +93,10 @@ fish_add_path $HOME/.cargo/bin
 
 alias bat="bat --italic-text always --force-colorization --style full"
 alias chawan="env COLORTERM=truecolor chawan"
+alias moonbit="sudo env TERM=xterm COLORTERM= moonbit"
 alias clx="clx -n"
 alias cal="cmus-auto-lyrics -a -s "L3fR9dfGNk41wog1uHpHeF8-JCh1HTz48SLi4B0LpaCenhQbIiORQmUgFF01khwT""
 alias chafa="chafa --stretch none"
-alias fex "fex --time-type modified"
 alias nnn="nnn -c -r -e -x -D"
 #alias icat="kitty +kitten icat"
 alias record='wf-recorder -f ~/Videos/recording-(date +%Y%m%d-%H%M%S).mp4 -c libx264 -r 60 -x yuv420p --filter "scale=out_color_matrix=bt709:out_range=full" -p color_range=jpeg -p colorspace=bt709 -p color_trc=iec61966-2-1 -p color_primaries=bt709'
@@ -115,11 +108,8 @@ alias ncdu="ncdu --color dark"
 alias archwiki-offline="archwiki-offline -o w3m -m fzf"
 alias archwiki="archwiki-offline"
 alias ffind="find ~ -type f | fzf --preview 'fzf-preview.sh {}' --bind 'enter:execute(vim {})' --bind 'focus:transform-header:file --brief {}'"
-alias preview="fzf --preview 'file {}' | xargs -d '\n' xdg-open"
+alias preview="fzf --preview 'fzf-preview.sh {}' | xargs -r -d '\n' xdg-open"
 alias muc="muc --file ~/.local/share/fish/fish_history --count 10 --pretty --shell=\"fish\""
-alias tap="tap -db --color fg=c8c8e5,bg=232136,hl=c4a7e7,prompt=3e8fb0,header=ea9a97,header+=eb6f92,progress=f6c177,info=3e8fb0,err=eb6f92"
-alias tether-stop-charge="adb shell dumpsys battery set status 3"
-alias tether-reset-charge="adb shell dumpsys battery reset"
 
 # === Sourcing Other Files/Tools ===
 
