@@ -13,12 +13,31 @@ call vundle#begin()
 Plugin 'VundleVim/Vundle.vim'
 Plugin 'rose-pine/vim'
 Plugin 'tpope/vim-sensible'
+Plugin 'justinmk/vim-sneak'
+Plugin 'tpope/vim-repeat'
 call vundle#end()            " required
 filetype plugin indent on    " required
 
-" Map <leader>mp to open current Markdown file in Chawan in a vertical split on the right
-" Automatically closes the split when you press 'q' in Chawan
-nnoremap <leader>mp :vertical rightbelow terminal ++close cha %<CR>
+" Vim Sneak
+let g:sneak#label = 1
+let g:sneak#use_ic_scs = 1
+
+" Render the saved Markdown file in a right-hand Glow split.
+function! MarkdownGlowPreview() abort
+    let l:file = expand('%:p')
+    if !filereadable(l:file)
+        echoerr 'Save the Markdown file before previewing it.'
+        return
+    endif
+    let l:theme = &background ==# 'light' ? 'dawn' : 'moon'
+    let l:style = expand('~/.config/glow/rosepine-') . l:theme . '.json'
+    rightbelow vertical new
+    let l:cmd = ['glow', '-p', '--images=false', '-s', l:style,
+                \ '-w', string(max([1, winwidth(0) - 1])), '--', l:file]
+    call term_start(l:cmd, {'curwin': 1, 'term_finish': 'close',
+                \ 'env': {'COLORTERM': 'truecolor', 'PAGER': 'less', 'LESS': '-Rc~'}})
+endfunction
+nnoremap <silent> <leader>mp :call MarkdownGlowPreview()<CR>
 
 " Reload vimrc
 nnoremap <leader>r :source ~/.vimrc<CR>
