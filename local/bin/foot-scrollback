@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Stash scrollback in a temp file so vim keeps stdin for the keyboard.
+tmp=$(mktemp /tmp/foot-scrollback.XXXXXX)
+clip=$(mktemp /tmp/foot-scrollback-clip.XXXXXX)
+trap 'rm -f -- "$tmp" "$clip"' EXIT HUP INT TERM
+
+# Strip \r, stray OSC/CSI escapes, and trailing blank lines (keeping internal paragraph breaks).
+tr -d '\r' | sed -E \
+    -e 's/\x1b\][^\x1b\x07]*(\x1b\\|\x07)//g' \
+    -e 's/\x1b\[[0-9:;?<=>]*[a-zA-Z]//g' | \
+awk '
+    /[^[:space:]]/ {
+        for (i = 0; i < blanks; i++) print buf[i]
+        blanks = 0
+        print
+        next
+    }
+    { buf[blanks++] = $0 }
+' > "$tmp"
+
+FOOT_SCROLLBACK_FILE="$tmp" \
+FOOT_SCROLLBACK_CLIP="$clip" \
+    foot --app-id=foot-scrollback -T scrollback -- \
+    vim -n -c 'source /home/ahloi/.config/foot/scrollback.vim' || true
+
+# Hand off yanked text to wl-copy so it survives after vim exits on Wayland.
+if [ -s "$clip" ] && command -v wl-copy >/dev/null 2>&1; then
+    wl-copy --type 'text/plain;charset=utf-8' < "$clip" >/dev/null 2>&1 || true
+fi
